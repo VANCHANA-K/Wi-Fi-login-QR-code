@@ -1,0 +1,111 @@
+<!-- ======================== index.html ======================== -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wi‑Fi QR Code Generator</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card header">
+        <h1>📶 Wi‑Fi QR Code Generator</h1>
+        <div class="toolbar">
+          <button id="resetBtn" class="btn" type="button" title="Reset form">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="app">
+        <!-- Form -->
+        <form id="wifiForm" class="card" autocomplete="off">
+          <div class="body">
+            <div id="errorBox" class="error" role="alert"></div>
+
+            <label for="ssid">SSID (Wi‑Fi name)</label>
+            <div class="field">
+                <!-- #ssid -->
+              <input
+                id="ssid"
+                name="ssid"
+                placeholder="e.g. MyHomeWifi"
+                required
+              />
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="password">Password</label>
+                <div class="field">
+                    <!-- #password -->
+                  <input
+                    id="password"
+                    name="password"
+                    placeholder="Enter password or leave empty for open network"
+                  />
+                  <button
+                    id="togglePwd"
+                    class="btn"
+                    type="button"
+                    aria-label="Show password"
+                  >
+                    👁️
+                  </button>
+                </div>
+
+                <div class="hint">
+                  For open networks, choose Security → <b>No password</b>.
+                </div>
+
+              </div>
+
+              <div>
+                  <label for="auth">Security</label>
+                  <!-- #auth -->
+                <select id="auth" name="auth">
+                  <option value="WPA">WPA/WPA2</option>
+                  <option value="WEP">WEP</option>
+                  <option value="">No password</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="footer">
+              <div class="toolbar">
+                <button class="btn primary" type="submit">
+
+                  Generate
+
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Popup for QR -->
+      <div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+          <div class="qr-panel">
+            <div id="modalQr" aria-live="polite" aria-busy="false"></div>
+          </div>
+          <div class="toolbar modal-actions">
+            <button id="modalDownloadBtn" class="btn" type="button">⬇️ Download</button>
+            <button id="modalPrintBtn" class="btn" type="button">🖨️ Print</button>
+            <button id="modalCloseBtn" class="btn" type="button">✖️ Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <!-- App logic -->
+    <script src="app.js"></script>
+  </body>
+</html>
